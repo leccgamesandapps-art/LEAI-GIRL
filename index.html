@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moopy Playground — Living AI Simulation</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Main Menu -->
+  <div id="main-menu" class="overlay">
+    <div class="menu-card">
+      <h1>MOOPY PLAYGROUND</h1>
+      <p class="subtitle">A living AI playground simulation</p>
+      <div class="menu-buttons">
+        <button id="btn-start" class="btn primary">Enter Playground</button>
+        <button id="btn-continue" class="btn">Continue Saved World</button>
+        <button id="btn-settings" class="btn">Settings</button>
+      </div>
+      <p class="hint">WASD to move • Mouse to look • E to interact • I to inspect</p>
+    </div>
+  </div>
+
+  <!-- Settings Panel -->
+  <div id="settings-panel" class="overlay hidden">
+    <div class="menu-card">
+      <h2>Settings</h2>
+      <label>
+        Number of AI Characters
+        <input type="range" id="setting-agents" min="3" max="8" value="5" />
+        <span id="agents-value">5</span>
+      </label>
+      <label>
+        Decision Speed
+        <select id="setting-speed">
+          <option value="slow">Calm</option>
+          <option value="normal" selected>Normal</option>
+          <option value="fast">Busy</option>
+        </select>
+      </label>
+      <label>
+        <input type="checkbox" id="setting-sound" checked /> Ambient Sounds
+      </label>
+      <label>
+        API Key for Advanced AI Conversations (optional)
+        <input type="password" id="setting-api-key" placeholder="Leave empty for local brain" />
+      </label>
+      <div class="menu-buttons">
+        <button id="btn-settings-save" class="btn primary">Save</button>
+        <button id="btn-settings-back" class="btn">Back</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game UI -->
+  <div id="game-ui" class="hidden">
+    <div id="top-bar">
+      <div id="time-display">Day 1 — 08:00</div>
+      <div id="status-text">Watching the playground...</div>
+      <div class="top-buttons">
+        <button id="btn-inspect-toggle" class="btn small">Inspect (I)</button>
+        <button id="btn-log-toggle" class="btn small">Activity Log</button>
+        <button id="btn-save" class="btn small">Save</button>
+        <button id="btn-menu" class="btn small">Menu</button>
+      </div>
+    </div>
+
+    <!-- Interaction prompt -->
+    <div id="interact-prompt" class="hidden">Press E to talk</div>
+
+    <!-- Chat / Dialogue -->
+    <div id="dialogue-box" class="hidden">
+      <div id="dialogue-name"></div>
+      <div id="dialogue-text"></div>
+      <div id="dialogue-choices"></div>
+      <button id="dialogue-close" class="btn small">Close</button>
+    </div>
+
+    <!-- Inspection Panel -->
+    <div id="inspect-panel" class="hidden">
+      <div class="panel-header">
+        <h3 id="inspect-name">Character</h3>
+        <button id="inspect-close" class="btn small">×</button>
+      </div>
+      <div id="inspect-content">
+        <div class="inspect-section">
+          <strong>Personality</strong>
+          <p id="inspect-personality"></p>
+        </div>
+        <div class="inspect-section">
+          <strong>Current Emotion</strong>
+          <p id="inspect-emotion"></p>
+        </div>
+        <div class="inspect-section">
+          <strong>Activity</strong>
+          <p id="inspect-activity"></p>
+        </div>
+        <div class="inspect-section">
+          <strong>Goal</strong>
+          <p id="inspect-goal"></p>
+        </div>
+        <div class="inspect-section">
+          <strong>Relationships</strong>
+          <ul id="inspect-relationships"></ul>
+        </div>
+        <div class="inspect-section">
+          <strong>Recent Memories</strong>
+          <ul id="inspect-memories"></ul>
+        </div>
+        <div class="inspect-section">
+          <strong>Recent Decisions</strong>
+          <ul id="inspect-decisions"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Activity Log -->
+    <div id="activity-log" class="hidden">
+      <div class="panel-header">
+        <h3>Activity Log</h3>
+        <button id="log-close" class="btn small">×</button>
+      </div>
+      <div id="log-content"></div>
+    </div>
+
+    <!-- Crosshair -->
+    <div id="crosshair"></div>
+  </div>
+
+  <div id="loading" class="overlay">
+    <div class="menu-card">
+      <h2>Loading Playground...</h2>
+      <div class="loader"></div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
